@@ -6,14 +6,14 @@ Get Jacked MF is a responsive, local-first web app with a black and neon-pink in
 
 - Personal calorie estimate from the Mifflin–St Jeor resting-energy formula, age, height, weight, chosen equation constant, and a selected everyday activity level.
 - Approximate workout and separately logged daily-activity energy averaged over the last seven days and added to the selected activity baseline.
-- High-protein, balanced, and high-carbohydrate macro plans calculated from the personalized daily calorie target; diary and future meal planning share one Meals tab.
+- High-protein, balanced, and high-carbohydrate macro plans calculated from the personalized daily calorie target; the food diary and ungrouped meal plans share one Meals tab.
 - Preset splits are 40/30/30, 30/40/30, and 25/55/20 for protein/carbs/fat; gram goals use 4 kcal/g protein, 4 kcal/g carbs, and 9 kcal/g fat.
 - Mobile camera barcode scan using native `BarcodeDetector` or the bundled ZXing browser decoder, with manual barcode entry as a fallback; product lookup uses Open Food Facts.
 - Optional Gemini food-photo and description estimates through a separately hosted server-side Netlify Function. Capture a photo directly in the app or choose an existing image; review estimates before saving.
 - Strength exercise sets/reps/weights, cardio type and duration, separate daily activity, optional AI routine-photo parsing, weekly weigh-ins, graphs, and a capped, optional weight-trend adjustment.
 - Local browser storage, installable home-screen icon, and cached app shell for offline use.
 
-Estimates are approximate and for personal tracking only, not medical advice. The calorie target is kept at or above the estimated resting energy. Movement and workout-energy estimates can be inaccurate.
+Estimates are approximate and for personal tracking only, not medical advice. Resting energy is an estimate, not a hard floor for the personalized target. Movement and workout-energy estimates can be inaccurate.
 
 ## Deploy to GitHub Pages
 
