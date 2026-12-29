@@ -1,0 +1,9 @@
+@supports (padding: env(safe-area-inset-bottom)) {
+  body {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+#installApp[hidden] {
+  display: none;
+}

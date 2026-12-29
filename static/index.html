@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#245a46"><meta name="description" content="A personal nutrition, movement and progress journal."><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icons/icon-512.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Nourish"><title>Nourish — nutrition journal</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./pwa.css"><script src="./app.js" defer></script></head>
+<body><div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="#overview"><span class="logo">N<span>✳</span></span><span>Nourish<small>THE EVERYDAY JOURNAL</small></span></a>
+  <nav aria-label="Main navigation">
+    <button data-page="overview" class="active"><span>⌂</span>Overview</button>
+    <button data-page="diary"><span>▤</span>Food diary</button>
+    <button data-page="plan"><span>▦</span>Meal plan</button>
+    <button data-page="workouts"><span>♧</span>Workouts</button>
+    <button data-page="progress"><span>↗</span>Progress</button>
+    <button data-page="settings"><span>⚙</span>My targets</button>
+  </nav>
+  <div class="sidebar-bottom"><div class="local-indicator"><i></i> On-device journal</div><small>Your entries stay in this browser.</small><button class="text-button" id="demoButton">Explore sample data</button></div>
+</aside>
+<main><header class="header"><div><p class="eyebrow" id="dateHeading"></p><h1 id="heading">Overview</h1></div><div class="header-actions"><button class="secondary" id="prevDay" aria-label="Previous day">‹</button><input id="day" type="date" aria-label="Selected date"><button class="secondary" id="nextDay" aria-label="Next day">›</button><button class="secondary" id="installApp" hidden>Install app</button><button class="primary" id="quickLog">＋ Log food</button></div></header>
+<div id="content" aria-live="polite"></div><footer>Nourish · A personal journal, not a medical or diet prescription.</footer></main></div>
+<dialog id="modal"><div class="modal-head"><div><p class="eyebrow">NOURISH JOURNAL</p><h2 id="modalTitle"></h2></div><button class="icon-button" id="closeModal" aria-label="Close">×</button></div><div id="modalBody"></div></dialog><div id="toast" role="status"></div></body></html>
