@@ -1,6 +1,6 @@
-# Nourish — installable nutrition journal
+# Get Jacked MF — installable nutrition journal
 
-Nourish is a responsive, local-first web app that can be installed as a PWA on iOS and Android. Each browser keeps its own profile, food diary, meal plans, weigh-ins, workouts, and progress history. Records do not sync between people or devices.
+Get Jacked MF is a responsive, local-first web app with a black and neon-pink interface. It can be installed as a PWA on iOS and Android. Each browser keeps its own profile, food diary, meal plans, weigh-ins, workouts, and progress history. Records do not sync between people or devices.
 
 ## Features
 
@@ -18,10 +18,10 @@ Estimates are approximate and for personal tracking only, not medical advice. Th
 
 The GitHub Pages workflow publishes the `static/` directory on pushes to `main`.
 
-1. Create a GitHub repository and put the **contents of this `nourish/` directory at the repository root**. The `.github/workflows/pages.yml` file must be at the repository root.
+1. Create a GitHub repository and put the **contents of this project directory at the repository root**. The `.github/workflows/pages.yml` file must be at the repository root.
 2. Push the `main` branch to GitHub.
 3. In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
-4. Open the **Actions** tab and wait for **Deploy Nourish to GitHub Pages** to finish successfully.
+4. Open the **Actions** tab and wait for **Deploy Get Jacked MF to GitHub Pages** to finish successfully.
 5. GitHub will show the HTTPS site URL under **Settings → Pages**. Share that link with friends.
 
 The workflow runs again on each push to `main`. Project sites such as `https://OWNER.github.io/REPOSITORY/` are supported. GitHub Pages only hosts static files; it cannot run the Gemini function.
@@ -34,7 +34,7 @@ The PWA works without AI configuration. To enable Gemini estimates on GitHub Pag
 - `NOURISH_AI_ACCESS_TOKEN` — a long random passcode shared only with people allowed to use estimates.
 - `NOURISH_ALLOWED_ORIGIN` — the exact GitHub Pages origin, for example `https://OWNER.github.io` (origin only; no repository path or trailing slash).
 
-Redeploy the Netlify site after setting variables. In Nourish **My targets**, enter the full function URL ending in `/api/estimate` and the shared access code. The key stays on the server; the access code is held in the current browser session. Keep the token private and rotate it if needed. Gemini use may incur charges; set provider limits.
+Redeploy the Netlify site after setting variables. In Get Jacked MF **My targets**, enter the full function URL ending in `/api/estimate` and the shared access code. The key stays on the server; the access code is held in the current browser session. Keep the token private and rotate it if needed. Gemini use may incur charges; set provider limits.
 
 ## Install on a phone
 

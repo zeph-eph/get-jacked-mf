@@ -7,3 +7,226 @@
 #installApp[hidden] {
   display: none;
 }
+
+:root {
+  color-scheme: dark;
+  --bg: #000000;
+  --panel: #101010;
+  --ink: #f7f2f5;
+  --sub: #b6aab0;
+  --green: #ff1493;
+  --green2: #3a1028;
+  --line: #30242b;
+  --orange: #ff79b9;
+  --blue: #d35e9c;
+  --purple: #a83b76;
+  --shadow: 0 12px 35px rgba(255, 20, 147, 0.08);
+}
+
+body,
+main {
+  background: var(--bg);
+}
+
+.sidebar {
+  background: #080808;
+  border-color: var(--line);
+}
+
+.brand {
+  padding-left: 0;
+}
+
+.brand img {
+  display: block;
+  width: min(100%, 200px);
+  height: auto;
+  filter: drop-shadow(0 0 8px rgba(255, 20, 147, 0.22));
+}
+
+.sidebar nav button {
+  color: var(--sub);
+}
+
+.sidebar nav button:hover,
+.sidebar nav button.active {
+  color: var(--green);
+  background: #27101d;
+}
+
+.sidebar-bottom,
+.sidebar-bottom small {
+  color: var(--sub);
+}
+
+.local-indicator,
+.text-button,
+.eyebrow {
+  color: var(--green);
+}
+
+.local-indicator i {
+  background: var(--green);
+  box-shadow: 0 0 10px rgba(255, 20, 147, 0.65);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline-color: var(--green);
+}
+
+.primary {
+  background: var(--green);
+  color: #000;
+}
+
+.primary:hover {
+  background: #ff55ad;
+}
+
+.secondary,
+.small-btn,
+.danger,
+.header input,
+.range-select {
+  background: #111;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.secondary:hover,
+.small-btn:hover {
+  background: #21131b;
+}
+
+.danger {
+  color: #ff8bbd;
+  border-color: #632342;
+}
+
+.card {
+  background: var(--panel);
+  border-color: var(--line);
+}
+
+.banner {
+  background: #240b18;
+  border: 1px solid #542039;
+}
+
+.banner p {
+  color: #e7cbd8;
+}
+
+.banner button {
+  background: var(--green);
+  color: #000;
+}
+
+.ring {
+  background: conic-gradient(var(--green) var(--pct), #30242b 0);
+}
+
+.ring-inner {
+  background: var(--panel);
+}
+
+.track {
+  background: #30242b;
+}
+
+.icon-button,
+.meal-icon {
+  background: #21131b;
+  color: var(--green);
+}
+
+.icon-button:hover {
+  background: #351727;
+}
+
+.empty {
+  border-color: #49313d;
+}
+
+.chip,
+.tabs button.active {
+  background: #351727;
+  color: #ff78b9;
+}
+
+.form-grid label,
+label {
+  color: #eadde4;
+}
+
+label input,
+label select,
+label textarea,
+.food-options,
+.food-option {
+  background: #0c0c0c;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.food-option:hover,
+.tabs button,
+.tabs button.active {
+  background: #21131b;
+}
+
+.tabs button {
+  color: var(--sub);
+}
+
+.notice {
+  background: #1d1017;
+  border-color: #4a2035;
+  color: #f0cadd;
+}
+
+.notice.error {
+  background: #241012;
+  border-color: #6a2934;
+  color: #ff9a9f;
+}
+
+dialog {
+  background: #101010;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.78);
+}
+
+.camera {
+  background: #000;
+}
+
+th,
+td {
+  border-color: var(--line);
+}
+
+footer {
+  color: #93828b;
+}
+
+#toast {
+  background: var(--green);
+  color: #000;
+}
+
+@media (max-width: 730px) {
+  .brand img {
+    width: min(52vw, 190px);
+    max-height: 48px;
+    object-fit: contain;
+    object-position: left center;
+  }
+}

@@ -1,25 +1,19 @@
 {
-  "name": "Nourish Nutrition Journal",
-  "short_name": "Nourish",
-  "description": "A personal nutrition, movement and progress journal.",
+  "name": "Get Jacked MF",
+  "short_name": "Get Jacked MF",
+  "description": "Your personal nutrition, movement and progress journal.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f4f6f2",
-  "theme_color": "#245a46",
+  "background_color": "#000000",
+  "theme_color": "#FF1493",
   "icons": [
-    {
-      "src": "./icons/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    },
     {
       "src": "./icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }

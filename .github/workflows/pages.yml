@@ -1,4 +1,4 @@
-name: Deploy Nourish to GitHub Pages
+name: Deploy Get Jacked MF to GitHub Pages
 
 on:
   push:
