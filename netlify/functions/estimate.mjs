@@ -99,7 +99,7 @@ export default async (request) => {
   if (!response.ok) {
     console.error("Gemini API request failed", { status: response.status });
     const error = response.status === 400
-      ? "Gemini rejected the request (HTTP 400). Check the model request settings."
+      ? "Gemini rejected the request (HTTP 400). Check GEMINI_API_KEY and the model request settings."
       : response.status === 401 || response.status === 403
         ? "Gemini rejected the server API key or this key does not have Gemini API access. Check GEMINI_API_KEY in Netlify."
         : response.status === 404
