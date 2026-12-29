@@ -34,7 +34,7 @@ The PWA works without AI configuration. To enable Gemini estimates on GitHub Pag
 - `NOURISH_AI_ACCESS_TOKEN` — a long random passcode shared only with people allowed to use estimates.
 - `NOURISH_ALLOWED_ORIGIN` — the exact GitHub Pages origin, for example `https://OWNER.github.io` (origin only; no repository path or trailing slash).
 
-Redeploy the Netlify site after setting variables. In Get Jacked MF **My targets**, enter the full function URL ending in `/api/estimate` and the shared access code. The key stays on the server; the access code is held in the current browser session. Keep the token private and rotate it if needed. Gemini use may incur charges; set provider limits.
+Redeploy the Netlify site after setting variables. Get Jacked MF uses `https://get-jacked-mf.netlify.app/api/estimate` by default; **My targets** also allows a different HTTPS proxy URL. Enter the shared access code once on each device; the app saves it in that device's browser storage. Browser storage is not encrypted, so only save the code on a device you trust. The Gemini key stays on the server and must never be embedded in the public app. Keep the access code private and rotate it if needed. Gemini use may incur charges; set provider limits.
 
 ## Install on a phone
 
@@ -59,7 +59,7 @@ Profile and journal records are stored in the browser's local storage on each de
 
 - A barcode is sent to Open Food Facts only after a lookup is requested.
 - A food description or photo is sent to the configured Gemini proxy only after **Estimate meal** is pressed.
-- The Gemini API key remains in Netlify environment variables; the optional access code is held in the current browser session.
+- The Gemini API key remains in Netlify environment variables; the access code is saved in each device's browser storage after first entry, which is not encrypted.
 - The service worker caches the application shell, not personal journal data.
 
 ## Project files

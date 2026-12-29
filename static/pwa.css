@@ -86,6 +86,17 @@ textarea:focus-visible {
   background: #ff55ad;
 }
 
+.scan-food-button {
+  background: #21131b;
+  border-color: var(--green);
+  color: #ff78b9;
+}
+
+.scan-food-button span {
+  font-size: 19px;
+  line-height: 1;
+}
+
 .secondary,
 .small-btn,
 .danger,
