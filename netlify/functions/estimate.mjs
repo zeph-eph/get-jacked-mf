@@ -54,9 +54,13 @@ export default async (request) => {
     return respond({ error: "Invalid request." }, 400);
   }
 
+  const task = payload.task || "food";
+  if (task !== "food" && task !== "workout") return respond({ error: "Unsupported estimate type." }, 400);
   const description = String(payload.description || "").trim().slice(0, 1200);
   const parts = [{
-    text: `Estimate approximate nutrition for the food shown or described. Do not give weight-loss advice or a daily calorie target. Return only JSON with name, grams, calories, protein, carbs, fat, and notes. Values are for the complete described/visible serving; grams means estimated edible serving weight. State uncertainty in notes. If the portion cannot be estimated, explain that in notes and use zero values. Description: ${description}`,
+    text: task === "workout"
+      ? "Read the visible workout routine in this image. Extract only legible exercise names, set/rep/weight details, cardio types and durations, and daily activity. Do not invent missing details; use 0 for unknown numeric strength details, and omit unclear entries. Estimate total workout duration only when it is legible or reasonably stated in the routine. Return only JSON with total_minutes, strength (items have name, sets, reps, weight_kg), cardio (items have type, minutes), activities (items have name, minutes), and notes. Use minutes and kg. This is data extraction, not medical or training advice."
+      : `Estimate approximate nutrition for the food shown or described. Do not give weight-loss advice or a daily calorie target. Return only JSON with name, grams, calories, protein, carbs, fat, and notes. Values are for the complete described/visible serving; grams means estimated edible serving weight. State uncertainty in notes. If the portion cannot be estimated, explain that in notes and use zero values. Description: ${description}`,
   }];
   const image = payload.image;
   if (image) {
@@ -67,9 +71,10 @@ export default async (request) => {
     if (!match || !MIME_TYPES.has(match[1])) return respond({ error: "Invalid photo format." }, 400);
     parts.push({ inlineData: { mimeType: match[1], data: match[2] } });
   }
-  if (!description && !image) return respond({ error: "Describe a meal or attach a photo." }, 400);
+  if (task === "workout" && !image) return respond({ error: "Take or choose a workout routine photo." }, 400);
+  if (task === "food" && !description && !image) return respond({ error: "Describe a meal or attach a photo." }, 400);
 
-  const schema = {
+  const foodSchema = {
     type: "OBJECT",
     properties: {
       name: { type: "STRING" },
@@ -82,6 +87,44 @@ export default async (request) => {
     },
     required: ["name", "grams", "calories", "protein", "carbs", "fat", "notes"],
   };
+  const workoutSchema = {
+    type: "OBJECT",
+    properties: {
+      total_minutes: { type: "NUMBER" },
+      strength: {
+        type: "ARRAY",
+        items: {
+          type: "OBJECT",
+          properties: {
+            name: { type: "STRING" },
+            sets: { type: "NUMBER" },
+            reps: { type: "NUMBER" },
+            weight_kg: { type: "NUMBER" },
+          },
+          required: ["name", "sets", "reps", "weight_kg"],
+        },
+      },
+      cardio: {
+        type: "ARRAY",
+        items: {
+          type: "OBJECT",
+          properties: { type: { type: "STRING" }, minutes: { type: "NUMBER" } },
+          required: ["type", "minutes"],
+        },
+      },
+      activities: {
+        type: "ARRAY",
+        items: {
+          type: "OBJECT",
+          properties: { name: { type: "STRING" }, minutes: { type: "NUMBER" } },
+          required: ["name", "minutes"],
+        },
+      },
+      notes: { type: "STRING" },
+    },
+    required: ["total_minutes", "strength", "cardio", "activities", "notes"],
+  };
+  const schema = task === "workout" ? workoutSchema : foodSchema;
   let response;
   try {
     response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent", {
@@ -120,7 +163,47 @@ export default async (request) => {
   try {
     estimate = JSON.parse(result.candidates[0].content.parts[0].text);
   } catch {
-    return respond({ error: "Gemini returned no usable nutrition estimate." }, 502);
+    return respond({ error: "Gemini returned no usable estimate." }, 502);
+  }
+  if (!estimate || typeof estimate !== "object" || Array.isArray(estimate)) {
+    return respond({ error: "Gemini returned an invalid estimate." }, 502);
+  }
+  if (task === "workout") {
+    const validName = value => typeof value === "string" && value.trim().length > 0 && value.length <= 120;
+    const validMinutes = value => Number.isFinite(value) && value > 0 && value <= 1440;
+    if (!Number.isFinite(estimate.total_minutes) || estimate.total_minutes < 0 || estimate.total_minutes > 1440 ||
+        !Array.isArray(estimate.strength) || estimate.strength.length > 30 ||
+        !Array.isArray(estimate.cardio) || estimate.cardio.length > 20 ||
+        !Array.isArray(estimate.activities) || estimate.activities.length > 20) {
+      return respond({ error: "Gemini returned an invalid workout routine." }, 502);
+    }
+    const validStrength = estimate.strength.every(item => item && validName(item.name) &&
+      Number.isInteger(item.sets) && item.sets >= 0 && item.sets <= 1000 &&
+      Number.isInteger(item.reps) && item.reps >= 0 && item.reps <= 1000 &&
+      Number.isFinite(item.weight_kg) && item.weight_kg >= 0 && item.weight_kg <= 2000);
+    const validCardio = estimate.cardio.every(item => item && validName(item.type) && validMinutes(item.minutes));
+    const validActivities = estimate.activities.every(item => item && validName(item.name) && validMinutes(item.minutes));
+    if (!validStrength || !validCardio || !validActivities) {
+      return respond({ error: "Gemini returned invalid workout details." }, 502);
+    }
+    if (estimate.total_minutes === 0 && !estimate.strength.length && !estimate.cardio.length && !estimate.activities.length) {
+      return respond({ error: "No workout details were readable in that photo. Try a clearer image or enter the workout manually." }, 422);
+    }
+    const strength = estimate.strength.map(item => ({
+      name: item.name.trim(),
+      sets: item.sets,
+      reps: item.reps,
+      weight_kg: item.weight_kg,
+    }));
+    const cardio = estimate.cardio.map(item => ({ type: item.type.trim(), minutes: item.minutes }));
+    const activities = estimate.activities.map(item => ({ name: item.name.trim(), minutes: item.minutes }));
+    return respond({
+      total_minutes: Math.round(estimate.total_minutes),
+      strength,
+      cardio,
+      activities,
+      notes: String(estimate.notes || "Review the routine details before saving.").slice(0, 500),
+    });
   }
   const numbers = ["grams", "calories", "protein", "carbs", "fat"];
   if (numbers.some(key => !Number.isFinite(estimate[key]) || estimate[key] < 0 || estimate[key] > 100_000)) {

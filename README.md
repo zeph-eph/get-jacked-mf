@@ -5,11 +5,12 @@ Get Jacked MF is a responsive, local-first web app with a black and neon-pink in
 ## Features
 
 - Personal calorie estimate from the Mifflin–St Jeor resting-energy formula, age, height, weight, chosen equation constant, and a selected everyday activity level.
-- Approximate logged-workout energy averaged over the last seven days and added to the selected activity baseline.
-- Macro targets, editable food entries, daily meal diary, and future meal planning.
+- Approximate workout and separately logged daily-activity energy averaged over the last seven days and added to the selected activity baseline.
+- High-protein, balanced, and high-carbohydrate macro plans calculated from the personalized daily calorie target; diary and future meal planning share one Meals tab.
+- Preset splits are 40/30/30, 30/40/30, and 25/55/20 for protein/carbs/fat; gram goals use 4 kcal/g protein, 4 kcal/g carbs, and 9 kcal/g fat.
 - Mobile camera barcode scan using native `BarcodeDetector` or the bundled ZXing browser decoder, with manual barcode entry as a fallback; product lookup uses Open Food Facts.
-- Optional Gemini food-photo and description estimates through a separately hosted server-side Netlify Function. Review results before saving.
-- Workout log, weekly weigh-ins, graphs, and a capped, optional weight-trend adjustment.
+- Optional Gemini food-photo and description estimates through a separately hosted server-side Netlify Function. Capture a photo directly in the app or choose an existing image; review estimates before saving.
+- Strength exercise sets/reps/weights, cardio type and duration, separate daily activity, optional AI routine-photo parsing, weekly weigh-ins, graphs, and a capped, optional weight-trend adjustment.
 - Local browser storage, installable home-screen icon, and cached app shell for offline use.
 
 Estimates are approximate and for personal tracking only, not medical advice. The calorie target is kept at or above the estimated resting energy. Movement and workout-energy estimates can be inaccurate.
@@ -58,7 +59,7 @@ Open `http://127.0.0.1:8765`. Python 3.10+ is recommended. On macOS/Linux, run `
 Profile and journal records are stored in the browser's local storage on each device. They are not uploaded or synchronized and may be cleared if browser site data is removed. Export/backup and multi-device sync are not implemented.
 
 - A barcode is sent to Open Food Facts only after a lookup is requested.
-- A food description or photo is sent to the configured Gemini proxy only after **Estimate meal** is pressed.
+- A food description/photo or workout routine photo is sent to the configured Gemini proxy only after an estimate is requested. AI workout details are placed into an editable form and are not saved until reviewed.
 - The Gemini API key remains in Netlify environment variables; the access code is saved in each device's browser storage after first entry, which is not encrypted.
 - The service worker caches the application shell, not personal journal data.
 

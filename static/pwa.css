@@ -219,7 +219,153 @@ dialog::backdrop {
   background: #000;
 }
 
-#scanFood[hidden] {
+.photo-actions {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.photo-picker {
+  flex: 1 1 190px;
+  min-width: 0;
+  font-size: 12px;
+}
+
+.photo-picker input {
+  padding: 8px;
+  font-size: 12px;
+}
+
+.photo-preview {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  margin: 10px 0;
+  object-fit: contain;
+  background: #000;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.daily-energy {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.daily-energy > div,
+.macro-column {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #0c0c0c;
+}
+
+.daily-energy span,
+.macro-column small {
+  display: block;
+  color: var(--sub);
+  font-size: 12px;
+}
+
+.daily-energy strong {
+  display: block;
+  margin-top: 5px;
+  font-size: clamp(18px, 3vw, 26px);
+}
+
+.macro-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.macro-column b,
+.macro-column strong {
+  display: block;
+}
+
+.macro-column strong {
+  margin: 8px 0 2px;
+  font-size: clamp(18px, 2.5vw, 23px);
+}
+
+.macro-column .track {
+  margin-top: 10px;
+}
+
+.workout-section {
+  margin: 18px 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.workout-section h3,
+.workout-section h4 {
+  margin: 0;
+}
+
+.workout-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.workout-subsection + .workout-subsection {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.workout-entries {
+  display: grid;
+  gap: 10px;
+}
+
+.workout-entry {
+  display: grid;
+  align-items: end;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.strength-entry {
+  grid-template-columns: minmax(130px, 2fr) repeat(3, minmax(68px, 1fr)) auto;
+}
+
+.cardio-entry,
+.activity-entry {
+  grid-template-columns: minmax(150px, 2fr) minmax(90px, 1fr) auto;
+}
+
+.workout-entry label {
+  min-width: 0;
+  font-size: 12px;
+}
+
+.workout-entry input {
+  min-width: 0;
+}
+
+.workout-entry .danger {
+  white-space: nowrap;
+}
+
+#aiPreview[hidden],
+#routinePreview[hidden],
+#aiCapture[hidden],
+#aiCameraStop[hidden],
+#routineCapture[hidden],
+#routineCameraStop[hidden] {
   display: none;
 }
 
@@ -271,7 +417,7 @@ footer {
     bottom: 0;
     left: 0;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 2px;
     overflow: visible;
     padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
@@ -298,5 +444,34 @@ footer {
 
   main {
     padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 560px) {
+  .macro-columns {
+    gap: 6px;
+  }
+
+  .macro-column {
+    padding: 9px 7px;
+  }
+
+  .macro-column b,
+  .macro-column small {
+    font-size: 11px;
+  }
+
+  .strength-entry,
+  .cardio-entry,
+  .activity-entry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workout-entry label:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .workout-entry .danger {
+    justify-self: start;
   }
 }
