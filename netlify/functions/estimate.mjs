@@ -39,7 +39,7 @@ export default async (request) => {
   const authorization = request.headers.get("authorization") || "";
   if (authorization.length !== accessToken.length + 7 ||
       !constantTimeEqual(authorization, `Bearer ${accessToken}`)) {
-    return respond({ error: "Enter the AI access code shared by the site owner in this browser session." }, 401);
+    return respond({ error: "Enter the AI access code in My targets and save it on this device." }, 401);
   }
 
   let payload;
@@ -84,7 +84,7 @@ export default async (request) => {
   };
   let response;
   try {
-    response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
+    response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent", {
       method: "POST",
       headers: { "content-type": "application/json", "x-goog-api-key": apiKey },
       body: JSON.stringify({
@@ -97,7 +97,17 @@ export default async (request) => {
     return respond({ error: "Gemini is unavailable. Check the site connection and try again." }, 502);
   }
   if (!response.ok) {
-    return respond({ error: "Gemini could not estimate this meal. Check server key access and try again." }, 502);
+    console.error("Gemini API request failed", { status: response.status });
+    const error = response.status === 400
+      ? "Gemini rejected the request (HTTP 400). Check the model request settings."
+      : response.status === 401 || response.status === 403
+        ? "Gemini rejected the server API key or this key does not have Gemini API access. Check GEMINI_API_KEY in Netlify."
+        : response.status === 404
+          ? "Gemini model endpoint was not found (HTTP 404). Check model availability."
+          : response.status === 429
+            ? "Gemini quota or rate limit reached (HTTP 429). Check the project's Gemini quota."
+            : `Gemini request failed (HTTP ${response.status}). Check the Netlify key, model availability, and provider quota.`;
+    return respond({ error }, 502);
   }
 
   let result;

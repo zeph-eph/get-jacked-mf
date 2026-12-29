@@ -219,6 +219,21 @@ dialog::backdrop {
   background: #000;
 }
 
+#scanFood[hidden] {
+  display: none;
+}
+
+.meal-icon {
+  background: #21131b;
+  color: var(--green);
+}
+
+.meal-icon svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+}
+
 th,
 td {
   border-color: var(--line);
@@ -239,5 +254,49 @@ footer {
     max-height: 48px;
     object-fit: contain;
     object-position: left center;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    padding: 10px 12px 0;
+    gap: 0;
+    border: 0;
+  }
+
+  .sidebar nav {
+    position: fixed;
+    z-index: 20;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+    overflow: visible;
+    padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+    background: #080808;
+    border-top: 1px solid var(--line);
+  }
+
+  .sidebar nav button {
+    min-width: 0;
+    flex-direction: column;
+    gap: 3px;
+    padding: 7px 2px;
+    text-align: center;
+    white-space: normal;
+    font-size: 10px;
+    line-height: 1.15;
+  }
+
+  .sidebar nav button span {
+    width: auto;
+    font-size: 19px;
+    line-height: 1;
+  }
+
+  main {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
   }
 }

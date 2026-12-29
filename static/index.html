@@ -2,9 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FF1493"><meta name="description" content="Get Jacked MF: your personal nutrition, movement and progress journal."><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon-512.png" type="image/png"><link rel="apple-touch-icon" href="./icons/icon-512.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Get Jacked MF"><title>Get Jacked MF — nutrition &amp; fitness</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./pwa.css"><script src="./app.js" defer></script></head>
 <body><div class="shell">
 <aside class="sidebar">
-  <a class="brand" href="#overview"><img src="./icons/brand-wordmark.png" alt="Get Jacked MF"></a>
+  <a class="brand" href="#overview" aria-label="Return to dashboard"><img src="./icons/brand-wordmark.png" alt="Get Jacked MF"></a>
   <nav aria-label="Main navigation">
-    <button data-page="overview" class="active"><span>⌂</span>Overview</button>
     <button data-page="diary"><span>▤</span>Food diary</button>
     <button data-page="plan"><span>▦</span>Meal plan</button>
     <button data-page="workouts"><span>♧</span>Workouts</button>
@@ -13,6 +12,6 @@
   </nav>
   <div class="sidebar-bottom"><div class="local-indicator"><i></i> On-device journal</div><small>Your entries stay in this browser.</small><button class="text-button" id="demoButton">Explore sample data</button></div>
 </aside>
-<main><header class="header"><div><p class="eyebrow" id="dateHeading"></p><h1 id="heading">Overview</h1></div><div class="header-actions"><button class="secondary" id="prevDay" aria-label="Previous day">‹</button><input id="day" type="date" aria-label="Selected date"><button class="secondary" id="nextDay" aria-label="Next day">›</button><button class="secondary scan-food-button" id="scanFood" aria-label="Open barcode scanner and AI estimate"><span aria-hidden="true">◎</span> Scan + AI</button><button class="secondary" id="installApp" hidden>Install app</button><button class="primary" id="quickLog">＋ Log food</button></div></header>
+<main><header class="header"><div><p class="eyebrow" id="dateHeading"></p><h1 id="heading">Overview</h1></div><div class="header-actions"><button class="secondary" id="prevDay" aria-label="Previous day">‹</button><input id="day" type="date" aria-label="Selected date"><button class="secondary" id="nextDay" aria-label="Next day">›</button><button class="secondary scan-food-button" id="scanFood" aria-label="Open barcode scanner and AI estimate"><span aria-hidden="true">◎</span> Scan + AI</button><button class="secondary" id="installApp" hidden>Install app</button></div></header>
 <div id="content" aria-live="polite"></div><footer>Get Jacked MF · A personal journal, not a medical or diet prescription.</footer></main></div>
 <dialog id="modal"><div class="modal-head"><div><p class="eyebrow">GET JACKED MF</p><h2 id="modalTitle"></h2></div><button class="icon-button" id="closeModal" aria-label="Close">×</button></div><div id="modalBody"></div></dialog><div id="toast" role="status"></div></body></html>

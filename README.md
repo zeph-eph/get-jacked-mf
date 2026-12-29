@@ -34,7 +34,7 @@ The PWA works without AI configuration. To enable Gemini estimates on GitHub Pag
 - `NOURISH_AI_ACCESS_TOKEN` — a long random passcode shared only with people allowed to use estimates.
 - `NOURISH_ALLOWED_ORIGIN` — the exact GitHub Pages origin, for example `https://OWNER.github.io` (origin only; no repository path or trailing slash).
 
-Redeploy the Netlify site after setting variables. Get Jacked MF uses `https://get-jacked-mf.netlify.app/api/estimate` by default; **My targets** also allows a different HTTPS proxy URL. Enter the shared access code once on each device; the app saves it in that device's browser storage. Browser storage is not encrypted, so only save the code on a device you trust. The Gemini key stays on the server and must never be embedded in the public app. Keep the access code private and rotate it if needed. Gemini use may incur charges; set provider limits.
+Redeploy the Netlify site after setting variables. Get Jacked MF uses `https://get-jacked-mf.netlify.app/api/estimate` by default; **My targets** also allows a different HTTPS proxy URL. The function uses Google's supported `gemini-3.5-flash-lite` model. A "configured" status only means the environment variables are present, not that Google accepts the key; estimation errors include the upstream HTTP status to help diagnose key access, model requests, or quota. Enter the shared access code once on each device; the app saves it in that device's browser storage. Browser storage is not encrypted, so only save the code on a device you trust. The Gemini key stays on the server and must never be embedded in the public app. Keep the access code private and rotate it if needed. Gemini use may incur charges; set provider limits.
 
 ## Install on a phone
 
