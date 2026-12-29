@@ -5,6 +5,7 @@ Get Jacked MF is a responsive, local-first web app with a black and neon-pink in
 ## Features
 
 - Personal calorie estimate from the Mifflin–St Jeor resting-energy formula, age, height, weight, chosen equation constant, and a selected everyday activity level.
+- Goal weight and duration are converted into an average weekly pace; automatic plans limit that pace to 0.5 kg of change per week.
 - Optional direct daily calorie target recommended or reviewed by a qualified clinician; it overrides the profile estimate and can be cleared to resume it.
 - Approximate workout and separately logged daily-activity energy averaged over the last seven days and added to the selected activity baseline.
 - High-protein, balanced, and high-carbohydrate macro plans calculated from the personalized daily calorie target; the food diary and ungrouped meal plans share one Meals tab.
