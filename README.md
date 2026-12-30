@@ -4,10 +4,10 @@ Get Jacked MF is a responsive, local-first web app with a black and neon-pink in
 
 ## Features
 
-- Personal calorie estimate from the Mifflin–St Jeor resting-energy formula, age, height, weight, chosen equation constant, and a selected everyday activity level.
+- Personal calorie estimate from the Mifflin–St Jeor resting-energy formula, age, height, weight, chosen equation constant, average daily steps, and weekly training time by type. Existing profiles keep their previous activity-level estimate until the user saves the new movement inputs.
 - Goal weight and duration are converted into an average weekly pace; loss plans allow up to 1 kg/week, with a warning and confirmation for rates faster than 0.5 kg/week. Gain plans remain limited to 0.5 kg/week.
 - Optional direct daily calorie target recommended or reviewed by a qualified clinician; it overrides the profile estimate and can be cleared to resume it.
-- Approximate workout and separately logged daily-activity energy averaged over the last seven days and added to the selected activity baseline.
+- Movement energy is estimated from daily steps and weekly training minutes using approximate per-step and exercise-intensity calculations. The step input should exclude structured workout steps when possible; logged workouts remain in the journal and charts without being added a second time to the baseline.
 - High-protein, balanced, and high-carbohydrate macro plans calculated from the personalized daily calorie target; the food diary and ungrouped meal plans share one Meals tab.
 - Preset splits are 40/30/30, 30/40/30, and 25/55/20 for protein/carbs/fat; gram goals use 4 kcal/g protein, 4 kcal/g carbs, and 9 kcal/g fat.
 - Mobile camera barcode scan using native `BarcodeDetector` or the bundled ZXing browser decoder, with manual barcode entry as a fallback; product lookup uses Open Food Facts.
@@ -15,7 +15,7 @@ Get Jacked MF is a responsive, local-first web app with a black and neon-pink in
 - Strength exercise sets/reps/weights, cardio type and duration, separate daily activity, optional AI routine-photo parsing, weekly weigh-ins, graphs, and a capped, optional weight-trend adjustment.
 - Local browser storage, installable home-screen icon, and cached app shell for offline use.
 
-Estimates are approximate and for personal tracking only, not medical advice. Resting energy is an estimate, not a hard floor for the personalized target. Movement and workout-energy estimates can be inaccurate.
+The Today screen emphasizes remaining calories, macro progress, logged meals, and recent intake trends. Estimates are approximate and for personal tracking only, not medical advice. Resting energy is an estimate, not a hard floor for the personalized target. Movement and workout-energy estimates can be inaccurate.
 
 ## Deploy to GitHub Pages
 
