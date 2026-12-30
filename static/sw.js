@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_NAME = "get-jacked-mf-shell-v12";
+const CACHE_NAME = "get-jacked-mf-shell-v13";
 const APP_BASE = new URL("./", self.location.href);
 const SHELL = ["./", "./style.css", "./pwa.css", "./app.js", "./manifest.webmanifest", "./icons/brand-wordmark.png", "./icons/icon-512.png", "./vendor/zxing-browser.min.js"].map(path => new URL(path, APP_BASE).href);
 

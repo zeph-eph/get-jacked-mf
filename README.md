@@ -1,6 +1,6 @@
 # Get Jacked MF — installable nutrition journal
 
-Get Jacked MF is a responsive, local-first web app with a black and neon-pink interface. It can be installed as a PWA on iOS and Android. Each browser keeps its own profile, food diary, meal plans, weigh-ins, workouts, and progress history. Records do not sync between people or devices.
+Get Jacked MF is a responsive, local-first web app with a black and neon-pink interface. It can be installed as a PWA on iOS and Android. Each browser keeps its own profile, food diary, planned foods, weigh-ins, workouts, and progress history. Records do not sync between people or devices.
 
 ## Features
 
@@ -8,8 +8,8 @@ Get Jacked MF is a responsive, local-first web app with a black and neon-pink in
 - Goal weight and duration are converted into an average weekly pace; loss plans allow up to 1 kg/week, with a warning and confirmation for rates faster than 0.5 kg/week. Gain plans remain limited to 0.5 kg/week.
 - Optional direct daily calorie target recommended or reviewed by a qualified clinician; it overrides the profile estimate and can be cleared to resume it.
 - Movement energy is estimated from daily steps and weekly training minutes using approximate per-step and exercise-intensity calculations. The step input should exclude structured workout steps when possible; logged workouts remain in the journal and charts without being added a second time to the baseline.
-- High-protein, balanced, and high-carbohydrate macro plans calculated from the personalized daily calorie target; the food diary and ungrouped meal plans share one Meals tab.
-- Food entries record an editable time eaten, defaulting to the current local time; logged food rows show that timestamp. Moving a planned meal to the food diary records the time it is logged.
+- High-protein, balanced, and high-carbohydrate macro plans calculated from the personalized daily calorie target; the chronological food timeline and ungrouped planned foods share one Food log tab.
+- Food entries appear on a full-day timeline from 12:00 AM to 11:59 PM with an editable eaten time, defaulting to the current local time. Moving planned food into the log records the time it is logged.
 - Preset splits are 40/30/30, 30/40/30, and 25/55/20 for protein/carbs/fat; gram goals use 4 kcal/g protein, 4 kcal/g carbs, and 9 kcal/g fat.
 - Mobile camera barcode scan using native `BarcodeDetector` or the bundled ZXing browser decoder, with manual barcode entry as a fallback; product lookup uses Open Food Facts.
 - Optional Gemini food-photo and description estimates through a separately hosted server-side Netlify Function. Capture a photo directly in the app or choose an existing image; review estimates before saving.
