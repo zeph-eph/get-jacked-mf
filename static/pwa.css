@@ -521,10 +521,24 @@ footer {
     object-position: left center;
   }
 
+  .brand {
+    position: fixed;
+    z-index: 30;
+    top: 0;
+    right: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    height: calc(56px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) calc(12px + env(safe-area-inset-right)) 0 calc(12px + env(safe-area-inset-left));
+    background: #080808;
+    border-bottom: 1px solid var(--line);
+  }
+
   .sidebar {
     position: static;
-    height: auto;
-    padding: 10px 12px 0;
+    height: 0;
+    padding: 0;
     gap: 0;
     border: 0;
   }
@@ -562,6 +576,7 @@ footer {
   }
 
   main {
+    padding-top: calc(78px + env(safe-area-inset-top));
     padding-bottom: calc(88px + env(safe-area-inset-bottom));
   }
 }
