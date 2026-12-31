@@ -12,11 +12,135 @@ const diets={high_protein:{label:"High Protein Diet",protein:40,carbs:30,fat:30}
 const nuts=["calories","protein","carbs","fat"], macros=[["protein","Protein","#FF1493"],["carbs","Carbohydrates","#ff69b4"],["fat","Fat","#b00d63"]];
 let state=null,catalog=[],day=localDay(new Date()),page="overview",range=28,stream=null,scanTimer=null,toastTimer=null;
 const DB_KEY="nourish.pwa.v1";
+const THEME_KEY="nourish.theme.v1";
 const DEFAULT_AI_ENDPOINT="https://get-jacked-mf.netlify.app/api/estimate";
+function setTheme(theme){const selected=theme==="light"?"light":"dark";document.documentElement.dataset.theme=selected;const meta=$('meta[name="theme-color"]');if(meta)meta.content=selected==="light"?"#ffffff":"#FF1493";localStorage.setItem(THEME_KEY,selected)}
+setTheme(localStorage.getItem(THEME_KEY)==="light"?"light":"dark");
 function getAiToken(){return localStorage.getItem("nourish.ai-token")||sessionStorage.getItem("nourish.ai-token")||""}
 function saveAiToken(value){localStorage.setItem("nourish.ai-token",value);sessionStorage.removeItem("nourish.ai-token")}
 function clearAiToken(){localStorage.removeItem("nourish.ai-token");sessionStorage.removeItem("nourish.ai-token")}
-const FOODS=[["Oats, dry",379,13.2,67.7,6.5],["Greek yogurt, plain",73,9.9,3.9,1.9],["Banana",89,1.1,22.8,.3],["Apple",52,.3,13.8,.2],["Chicken breast, cooked",165,31,0,3.6],["Rice, cooked",130,2.7,28.2,.3],["Egg, whole",143,12.6,.7,9.5],["Salmon, cooked",206,22,0,12],["Avocado",160,2,8.5,14.7],["Broccoli, cooked",35,2.4,7.2,.4],["Whole wheat bread",247,13,41,3.4],["Peanut butter",588,25,20,50],["Milk, 2%",50,3.3,4.8,2],["Pasta, cooked",158,5.8,30.9,.9],["Tofu, firm",144,17.3,2.8,8.7],["Black beans, cooked",132,8.9,23.7,.5],["Olive oil",884,0,0,100],["Potato, cooked",87,1.9,20.1,.1],["Blueberries",57,.7,14.5,.3],["Cottage cheese",98,11.1,3.4,4.3],["Ground beef, cooked",250,26,0,15],["Almonds",579,21.2,21.6,49.9],["Tuna, canned in water",116,25.5,0,.8],["Quinoa, cooked",120,4.4,21.3,1.9]].map(([name,calories,protein,carbs,fat])=>({name,grams:100,calories,protein,carbs,fat,source:"Approximate reference"}));
+const FOODS=[
+ ["Oats, dry",379,13.2,67.7,6.5],
+ ["Oatmeal, cooked with water",71,2.5,12,1.5],
+ ["Rice, white, dry",365,7.1,80,0.7],
+ ["Rice, white, cooked",130,2.7,28.2,0.3],
+ ["Rice, brown, dry",370,7.5,77.2,2.7],
+ ["Rice, brown, cooked",123,2.7,25.6,1],
+ ["Quinoa, dry",368,14.1,64.2,6.1],
+ ["Quinoa, cooked",120,4.4,21.3,1.9],
+ ["Pasta, regular, dry",371,13,75,1.5],
+ ["Pasta, regular, cooked",158,5.8,30.9,0.9],
+ ["Pasta, whole wheat, dry",352,13,70,2.5],
+ ["Pasta, whole wheat, cooked",149,5.9,30.1,1.7],
+ ["Couscous, cooked",112,3.8,23.2,0.2],
+ ["Barley, cooked",123,2.3,28.2,0.4],
+ ["Bread, whole wheat",247,13,41,3.4],
+ ["Bread, white",266,8.9,49.4,3.2],
+ ["Bread, sourdough",289,11,56,1.2],
+ ["Bread, rye",259,8.5,48.3,3.3],
+ ["Tortilla, flour",312,8.3,52,8.3],
+ ["Tortilla, corn",218,5.7,44.6,2.9],
+ ["Bagel, plain",270,10.7,53.4,1.6],
+ ["Potato, raw",77,2,17.5,0.1],
+ ["Potato, boiled",87,1.9,20.1,0.1],
+ ["Potato, baked",93,2.5,21.2,0.1],
+ ["French fries, cooked",312,3.4,41,15],
+ ["Sweet potato, raw",86,1.6,20.1,0.1],
+ ["Sweet potato, baked",90,2,20.7,0.2],
+ ["Chicken breast, raw, skinless",120,22.5,0,2.6],
+ ["Chicken breast, cooked, skinless",165,31,0,3.6],
+ ["Chicken thigh, raw, skinless",121,19.7,0,4.7],
+ ["Chicken thigh, cooked, skinless",209,26,0,10.9],
+ ["Chicken drumstick, cooked, meat only",175,28.3,0,5.7],
+ ["Turkey breast, raw, skinless",114,23.7,0,1.5],
+ ["Turkey breast, roasted, skinless",135,29,0,1.6],
+ ["Ground turkey, 93% lean (93/7), raw",150,21,0,7],
+ ["Ground turkey, 93% lean (93/7), cooked",203,27,0,10],
+ ["Ground beef, 80% lean (80/20), raw",254,17.2,0,20],
+ ["Ground beef, 80% lean (80/20), cooked, drained",254,25.9,0,17.2],
+ ["Ground beef, 85% lean (85/15), raw",215,18.6,0,15],
+ ["Ground beef, 85% lean (85/15), cooked, drained",250,26,0,15.5],
+ ["Ground beef, 90% lean (90/10), raw",176,20,0,10],
+ ["Ground beef, 90% lean (90/10), cooked, drained",217,27,0,11.8],
+ ["Ground beef, 93% lean (93/7), raw",152,21.4,0,7],
+ ["Ground beef, 93% lean (93/7), cooked, drained",172,26,0,7.5],
+ ["Ground beef, 96% lean (96/4), raw",137,21.4,0,4],
+ ["Ground beef, 96% lean (96/4), cooked, drained",150,26,0,5.5],
+ ["Beef sirloin, raw, lean",150,21.5,0,6.5],
+ ["Beef sirloin, cooked, lean",206,29,0,8.5],
+ ["Pork tenderloin, raw, lean",120,22,0,3],
+ ["Pork tenderloin, cooked, lean",143,26,0,3.5],
+ ["Pork chop, raw, lean",160,21,0,8],
+ ["Pork chop, cooked, lean",231,29,0,10],
+ ["Bacon, cooked",541,37,1.4,42],
+ ["Salmon, raw",208,20.4,0,13.4],
+ ["Salmon, cooked",206,22,0,12],
+ ["Tuna, canned in water, drained",116,25.5,0,0.8],
+ ["Tuna, canned in oil, drained",198,29,0,8],
+ ["Cod, raw",82,17.8,0,0.7],
+ ["Cod, cooked",105,23,0,0.9],
+ ["Shrimp, cooked",99,24,0,0.3],
+ ["Egg, whole, raw",143,12.6,0.7,9.5],
+ ["Egg, hard-boiled",155,12.6,1.1,10.6],
+ ["Egg, poached, no added fat",143,12.5,0.7,9.5],
+ ["Egg, fried, with cooking oil",196,13.6,0.8,15],
+ ["Egg, scrambled, no added fat",149,10,1.6,10],
+ ["Egg, scrambled, with milk",154,10,2.5,10.5],
+ ["Egg white, raw",52,10.9,0.7,0.2],
+ ["Egg white, cooked",59,12.2,0.7,0.2],
+ ["Greek yogurt, nonfat, plain",59,10.3,3.6,0.4],
+ ["Greek yogurt, 2% milkfat, plain",73,9.9,3.9,1.9],
+ ["Greek yogurt, whole milk, plain",97,9,3.9,5],
+ ["Yogurt, plain, whole milk",61,3.5,4.7,3.3],
+ ["Milk, skim",34,3.4,5,0.1],
+ ["Milk, 2%",50,3.3,4.8,2],
+ ["Milk, whole",61,3.2,4.8,3.3],
+ ["Cottage cheese, low-fat",82,11.1,3.4,2.3],
+ ["Cottage cheese, full-fat",98,11.1,3.4,4.3],
+ ["Cheddar cheese",403,24.9,1.3,33.1],
+ ["Mozzarella, part-skim",254,24.3,2.8,15.9],
+ ["Tofu, firm",144,17.3,2.8,8.7],
+ ["Tofu, extra-firm",144,17.3,2.8,8.7],
+ ["Tempeh",192,20.3,7.6,10.8],
+ ["Black beans, cooked",132,8.9,23.7,0.5],
+ ["Kidney beans, cooked",127,8.7,22.8,0.5],
+ ["Chickpeas, cooked",164,8.9,27.4,2.6],
+ ["Lentils, cooked",116,9,20.1,0.4],
+ ["Broccoli, cooked",35,2.4,7.2,0.4],
+ ["Spinach, raw",23,2.9,3.6,0.4],
+ ["Spinach, cooked",23,3,3.8,0.3],
+ ["Carrot, raw",41,0.9,9.6,0.2],
+ ["Carrot, cooked",35,0.8,8.2,0.2],
+ ["Tomato, raw",18,0.9,3.9,0.2],
+ ["Cucumber, raw",15,0.7,3.6,0.1],
+ ["Romaine lettuce, raw",17,1.2,3.3,0.3],
+ ["Bell pepper, raw",31,1,6,0.3],
+ ["Zucchini, cooked",17,1.2,3.1,0.3],
+ ["Mushrooms, cooked",28,3.6,5.3,0.5],
+ ["Green beans, cooked",35,1.9,7.9,0.3],
+ ["Onion, raw",40,1.1,9.3,0.1],
+ ["Avocado",160,2,8.5,14.7],
+ ["Banana",89,1.1,22.8,0.3],
+ ["Apple, with skin",52,0.3,13.8,0.2],
+ ["Orange",47,0.9,11.8,0.1],
+ ["Strawberries",32,0.7,7.7,0.3],
+ ["Blueberries",57,0.7,14.5,0.3],
+ ["Grapes",69,0.7,18.1,0.2],
+ ["Pineapple",50,0.5,13.1,0.1],
+ ["Mango",60,0.8,15,0.4],
+ ["Pear",57,0.4,15.2,0.1],
+ ["Watermelon",30,0.6,7.6,0.2],
+ ["Peanut butter",588,25,20,50],
+ ["Almond butter",614,21,19,56],
+ ["Almonds",579,21.2,21.6,49.9],
+ ["Walnuts",654,15.2,13.7,65.2],
+ ["Chia seeds",486,16.5,42.1,30.7],
+ ["Flaxseed",534,18.3,28.9,42.2],
+ ["Olive oil",884,0,0,100],
+ ["Avocado oil",884,0,0,100],
+ ["Butter, salted",717,0.9,0.1,81],
+ ["Whey protein powder, unflavored",400,80,8,6]
+].map(([name,calories,protein,carbs,fat])=>({name,grams:100,calories,protein,carbs,fat,source:"Approximate reference"}));
 const activityFactors={sedentary:1.2,light:1.375,moderate:1.55,active:1.725,very_active:1.9};
 const legacyStepDefaults={sedentary:3500,light:6000,moderate:8500,active:11000,very_active:14000};
 const trainingTypes={lifting:{label:"Lifting",met:5},crossfit:{label:"CrossFit / HIIT",met:8},running:{label:"Running",met:8},cycling:{label:"Cycling",met:6.8},swimming:{label:"Swimming",met:7},walking:{label:"Walking / hiking",met:3.5},yoga:{label:"Yoga / mobility",met:2.5},other:{label:"Other training",met:4.5}};
@@ -93,6 +217,7 @@ function personalSettingsMarkup(){
  return '<div class="row"><div>'+card("Personal energy plan",body)+'</div><div>'+reviewCard()+card("Your data",'<p class="muted">Food, workout, weight and profile records are stored in this browser on this device. They do not sync between devices.</p><p class="muted">Barcode lookup sends the barcode to Open Food Facts. Gemini receives food or workout photos only when you request an estimate.</p>'+btn("Load sample data","demo")+btn("Remove sample data","clear-demo","danger"))+'</div></div>'
 }
 function manualTargetMarkup(){let override=state.profile?.calorie_override??(!state.profile&&state.settings.calories?state.settings.calories:"");return card("Direct daily calorie target",'<p class="muted">Enter a daily calorie amount recommended by a qualified clinician. This overrides the calculated personal target; clearing it returns to the profile estimate.</p><form id="manualTargetForm"><div class="form-grid">'+input("calories","Daily calories (kcal)",override,"number",'min="1" max="20000" step="1" required')+'<label class="checkline full"><input type="checkbox" name="confirmed" required> I confirm a qualified clinician recommended or reviewed this target.</label></div><div class="form-actions"><button class="primary">Use this daily target</button><button type="button" class="secondary" id="clearManualTarget">Use calculated plan</button></div></form><p class="hint">While this override is active, automatic weigh-in adjustments do not change the daily target.</p>')}
+function appearanceMarkup(){const light=document.documentElement.dataset.theme==="light";return card("Appearance",'<p class="muted">Choose a white background or keep the dark theme. This preference is saved on this device.</p><button type="button" class="theme-toggle" id="themeToggle" role="switch" aria-label="Light mode" aria-checked="'+light+'"><span>Light mode</span><span class="theme-toggle-state">'+(light?"On":"Off")+'</span><span class="theme-switch-track" aria-hidden="true"><span></span></span></button>')}
 function render(){if(!state)return;$("#heading").textContent=names[page];$("#dateHeading").textContent=new Date(day+"T12:00:00").toLocaleDateString("en-CA",{weekday:"long",month:"long",day:"numeric",year:"numeric"});$("#day").value=day;$$("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));const t=total(selected("foods")),g=targets();let html="";
 if(page==="overview"){
  const w=state.weights[0],weekly=state.workouts.filter(r=>r.day<=day&&r.day>=shift(day,-6)),mins=weekly.reduce((v,r)=>v+r.minutes,0);
@@ -102,8 +227,9 @@ if(page==="meals"){const planned=total(selected("plans"));html=dailySummary(t,g)
 if(page==="workouts"){const w=selected("workouts"),week=state.workouts.filter(x=>x.day>=shift(day,-6)&&x.day<=day);html='<div class="cards3">'+metric("Sessions",w.length,"","Selected day")+metric("Workout duration",fmt(w.reduce((s,x)=>s+x.minutes,0)),"min","Selected day")+metric("Weekly sessions",week.length,"","Last seven days")+'</div>'+card("Workout and daily activity log",w.length?'<div class="table-wrap"><table><tr><th>Workout / activity</th><th>Full workout</th><th>Strength</th><th>Cardio</th><th>Daily activity</th><th>Actions</th></tr>'+w.map(r=>'<tr><td><b>'+esc(r.name)+'</b><div class="muted">'+esc(r.note||"")+'</div></td><td>'+fmt(r.minutes)+' min</td><td>'+workoutExercises(r).map(x=>esc(x.name)+" · "+fmt(x.sets)+" × "+fmt(x.reps)+" · "+fmt(x.weight_kg??x.load,1)+" kg").join("<br>")+'</td><td>'+((r.cardio||[]).map(x=>esc(x.type)+" · "+fmt(x.minutes)+" min").join("<br>")||"—")+'</td><td>'+((r.activities||[]).map(x=>esc(x.name)+" · "+fmt(x.minutes)+" min").join("<br>")||"—")+'</td><td>'+btn("Edit","edit:workouts:"+r.id)+' '+btn("Delete","delete:workouts:"+r.id,"danger")+'</td></tr>').join("")+'</table></div>':empty("You have not logged a workout or activity for this day."),btn("+ Log workout","add:workouts","primary"))+'<div style="height:18px"></div>'+card("Workout minutes · last 7 days",chartMarkup("activity","workout"))}
 if(page==="progress"){let w=state.weights;html='<div class="cards3">'+metric("Latest weight",w.length?fmt(w[0].kg,1):"—",w.length?"kg":"","Latest recorded measurement")+metric("Weigh-ins",w.length,"","All recorded entries")+metric("Workouts",state.workouts.length,"","All recorded sessions")+'</div><div class="progress-actions">'+btn("+ Weigh-in","add:weights","primary")+'<select id="range" class="range-select" aria-label="Chart range">'+[7,28,90].map(n=>'<option '+(n===range?"selected":"")+' value="'+n+'">'+n+' days</option>').join("")+'</select></div><div class="row">'+card("Weight trend",chartMarkup("weight","weight")+'<p class="hint">Weight entries are shown in kg. Missing measurements are not assumed.</p>')+card("Energy intake",chartMarkup("energy","energy")+'<p class="hint">Only days with recorded food are plotted.</p>')+'</div><div class="row">'+reviewCard()+card("Activity trend",chartMarkup("workout","workout"))+'</div>'+card("Macro intake · grams",chartMarkup("macro","macro")+'<div class="chart-legend">'+macros.map(([k,l,c])=>'<i class="key-dot" style="background:'+c+'"></i>'+l).join(" ")+'</div>')+'<div style="height:18px"></div>'+card("Weigh-in history",w.length?'<div class="table-wrap"><table><tr><th>Date</th><th>Weight (kg)</th><th>Note</th><th>Actions</th></tr>'+w.map(r=>'<tr><td>'+esc(r.day)+'</td><td>'+fmt(r.kg,2)+'</td><td>'+esc(r.note)+'</td><td>'+btn("Edit","edit:weights:"+r.id)+' '+btn("Delete","delete:weights:"+r.id,"danger")+'</td></tr>').join("")+'</table></div>':empty("No weigh-ins yet."))}
 if(page==="settings"){const s=state.settings;html='<div class="row">'+card("Calorie & macro targets",'<p class="muted">Enter a target from your own established plan. Get Jacked MF converts the macro percentages into grams and tracks them.</p><form id="goalsForm"><div class="form-grid"><label class="full">Daily energy target (kcal; 0 = no target)<input name="calories" type="number" min="0" required value="'+s.calories+'"></label><label>Protein (%)<input name="protein" type="number" min="0" max="100" step="0.1" required value="'+s.protein+'"></label><label>Carbohydrate (%)<input name="carbs" type="number" min="0" max="100" step="0.1" required value="'+s.carbs+'"></label><label>Fat (%)<input name="fat" type="number" min="0" max="100" step="0.1" required value="'+s.fat+'"></label><div class="notice" id="goalPreview"></div><label class="full">Reason for change (optional)<input name="note" maxlength="400" placeholder="e.g., updated plan"></label><label class="checkline full"><input type="checkbox" name="confirmed"> I confirm this is a target from my own established or professionally agreed plan, not an automatic weight-loss recommendation.</label></div><div class="form-actions"><button class="primary">Save targets</button></div></form>')+reviewCard()+'</div>'+card("Target change history",state.reviews.length?'<div class="table-wrap"><table><tr><th>Date</th><th>Previous kcal</th><th>New kcal</th><th>Reason</th></tr>'+state.reviews.map(r=>'<tr><td>'+esc(r.day)+'</td><td>'+fmt(r.old_calories)+'</td><td>'+fmt(r.new_calories)+'</td><td>'+esc(r.note)+'</td></tr>').join("")+'</table></div>':empty("No changes recorded."))+'<div style="height:18px"></div>'+card("Data & integrations",'<p class="muted">Records are stored in this browser. Barcode lookups use Open Food Facts. Food descriptions and photos are sent to the configured Gemini proxy only when you request an estimate.</p><p class="muted">AI integration: <b>'+(state.ai_configured?"Configured":"Not configured")+'</b></p><div class="progress-actions">'+btn("Load sample data","demo")+btn("Remove sample data","clear-demo","danger")+'</div>')}
- if(page==="settings")html=personalSettingsMarkup().replace("The Gemini key stays with the hosting provider.","The Gemini key stays on the separately hosted proxy server.")+manualTargetMarkup();
+ if(page==="settings")html=personalSettingsMarkup().replace("The Gemini key stays with the hosting provider.","The Gemini key stays on the separately hosted proxy server.")+manualTargetMarkup()+appearanceMarkup();
  $("#content").innerHTML=html;
+ if($("#themeToggle"))$("#themeToggle").onclick=event=>{const toggle=event.currentTarget,light=toggle.getAttribute("aria-checked")!=="true";setTheme(light?"light":"dark");toggle.setAttribute("aria-checked",String(light));toggle.querySelector(".theme-toggle-state").textContent=light?"On":"Off"};
  if($("#range"))$("#range").onchange=e=>{range=+e.target.value;render()};
  if($("#goalsForm")){const form=$("#goalsForm");function preview(){let a=new FormData(form),c=+a.get("calories"),p=+a.get("protein"),b=+a.get("carbs"),f=+a.get("fat");$("#goalPreview").textContent="Split: "+fmt(p+b+f,1)+"% · "+fmt(c*p/400,1)+" g P / "+fmt(c*b/400,1)+" g C / "+fmt(c*f/900,1)+" g F"}preview();form.oninput=preview;form.onsubmit=async e=>{e.preventDefault();let data=Object.fromEntries(new FormData(form));data.confirmed=!!data.confirmed;try{await mutate("goals",data,"Targets saved")}catch(e){fail(e)}}}
  if($("#profileForm")){
@@ -209,8 +335,8 @@ function editFood(table,r=null,initialMethod="manual"){
  function method(name){
   stopCamera();if(name!=="ai")aiImage=null;$$("[data-method]").forEach(button=>button.classList.toggle("active",button.dataset.method===name));const box=$("#method");
   if(name==="manual"){
-   box.innerHTML='<label>Search common foods<input id="foodSearch" placeholder="Search e.g., oats, salmon or rice"></label><div id="foodOptions"></div><p class="hint">Reference values are approximate per 100 g. You can also enter package values manually.</p>';
-   $("#foodSearch").oninput=event=>{let query=event.target.value.trim().toLowerCase(),results=query?catalog.filter(food=>food.name.toLowerCase().includes(query)).slice(0,12):[];$("#foodOptions").innerHTML=results.length?'<div class="food-options">'+results.map(food=>'<button type="button" class="food-option" data-food="'+catalog.indexOf(food)+'">'+esc(food.name)+'<small>'+food.calories+' kcal / 100 g</small></button>').join("")+'</div>':query?'<p class="hint">No match; use manual entry.</p>':"";$$("[data-food]").forEach(button=>button.onclick=()=>{fill(catalog[+button.dataset.food]);$("#foodSearch").value=catalog[+button.dataset.food].name;$("#foodOptions").innerHTML=""})};
+   box.innerHTML='<label>Search common foods<input id="foodSearch" placeholder="Search e.g., 90/10 beef, poached egg or rice"></label><div id="foodOptions"></div><p class="hint">Reference values are approximate per 100 g. Cooking, draining, brands, and added oil or butter can change nutrition. Choose raw or cooked entries to match how you weighed the food; add unlisted cooking fats separately. You can also enter package values manually.</p>';
+   $("#foodSearch").oninput=event=>{let query=event.target.value.trim().toLowerCase(),terms=query.replace(/[^a-z0-9]+/g," ").trim().split(/\s+/).filter(Boolean),results=terms.length?catalog.filter(food=>{let name=food.name.toLowerCase().replace(/[^a-z0-9]+/g," ");return terms.every(term=>name.includes(term))}).slice(0,12):[];$("#foodOptions").innerHTML=results.length?'<div class="food-options">'+results.map(food=>'<button type="button" class="food-option" data-food="'+catalog.indexOf(food)+'">'+esc(food.name)+'<small>'+fmt(food.calories)+' kcal · P '+fmt(food.protein,1)+' g · C '+fmt(food.carbs,1)+' g · F '+fmt(food.fat,1)+' g per 100 g</small></button>').join("")+'</div>':query?'<p class="hint">No match; use manual entry.</p>':"";$$("[data-food]").forEach(button=>button.onclick=()=>{fill(catalog[+button.dataset.food]);$("#foodSearch").value=catalog[+button.dataset.food].name;$("#foodOptions").innerHTML=""})};
   }
   if(name==="barcode"){
    box.innerHTML='<div class="lookup"><label>Barcode number<input id="barcode" inputmode="numeric" placeholder="UPC / EAN"></label><button class="secondary" id="lookup">Look up</button></div><div class="progress-actions"><button class="secondary" id="cameraStart">Scan with camera</button><button class="secondary" id="cameraStop">Stop camera</button></div><video id="camera" class="camera" autoplay playsinline muted></video><p class="hint">Camera decoding supports Safari and Chrome; enter the digits manually if camera access is unavailable.</p>';

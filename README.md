@@ -12,9 +12,11 @@ Get Jacked MF is a responsive, local-first web app with a black and neon-pink in
 - Food entries appear on a full-day timeline from 12:00 AM to 11:59 PM with an editable eaten time, defaulting to the current local time. Moving planned food into the log records the time it is logged.
 - Preset splits are 40/30/30, 30/40/30, and 25/55/20 for protein/carbs/fat; gram goals use 4 kcal/g protein, 4 kcal/g carbs, and 9 kcal/g fat.
 - Mobile camera barcode scan using native `BarcodeDetector` or the bundled ZXing browser decoder, with manual barcode entry as a fallback; product lookup uses Open Food Facts.
+- Common-food search includes raw/cooked protein options, ground-meat lean percentages, egg preparations, staples, produce, dairy, and fats. Reference values are approximate per 100 g; package labels are preferred when available.
 - Optional Gemini food-photo and description estimates through a separately hosted server-side Netlify Function. Capture a photo directly in the app or choose an existing image; review estimates before saving.
 - Strength exercise sets/reps/weights, cardio type and duration, separate daily activity, optional AI routine-photo parsing, weekly weigh-ins, graphs, and a capped, optional weight-trend adjustment.
 - Local browser storage, installable home-screen icon, and cached app shell for offline use.
+- Dark theme by default with a device-saved light-mode toggle that uses a white background.
 
 The Today screen emphasizes remaining calories, macro progress, and recent intake trends. Estimates are approximate and for personal tracking only, not medical advice. Resting energy is an estimate, not a hard floor for the personalized target. Movement and workout-energy estimates can be inaccurate.
 
